@@ -1,0 +1,288 @@
+<!--
+  "Com o Sopro" — Single-file starter site (HTML + CSS + JS)
+  - Tema: clássico, simples, cores claras
+  - Idiomas: pt / en / fr (conteúdo exemplo incluído)
+  - Conteúdos: reflexão semanal, imagem para refletir (semana), mini-jogo offline de citações diárias
+  - Comentários: Disqus (substitua YOUR_DISQUS_SHORTNAME pela sua shortname)
+
+  Como usar:
+  1) Salve este ficheiro como `index.html`.
+  2) Crie uma pasta `images/` e adicione as imagens da semana (ex: `images/semana.jpg`).
+  3) Substitua `YOUR_DISQUS_SHORTNAME` pelo seu shortname Disqus (Configurações -> Admin -> Site).
+  4) Edite/adicione artigos no bloco <section id="articles"> — cada artigo tem data e data-lang attributes.
+  5) Para publicar: GitHub Pages / Netlify / Vercel (arraste o ficheiro ou faça push para um repo).
+
+  Observações legais e práticas:
+  - Este ficheiro é um ponto de partida. Para um blog com muitos artigos/idiomas, recomendo usar um CMS (WordPress) ou um gerador estático (Jekyll, Hugo).
+  - Disqus exige um domínio público para funcionar corretamente em produção.
+-->
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Com o Sopro</title>
+
+  <!-- Google Fonts (serif clássico) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbf8f4; /* tom creme claro */
+      --paper:#ffffff;
+      --accent:#8b6a3a; /* detalhe quente dourado/castanho */
+      --muted:#6b6b6b;
+      --max-width:900px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#222;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .site{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--paper);
+      padding:36px;
+      border-radius:12px;
+      box-shadow:0 6px 30px rgba(0,0,0,0.06);
+    }
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:baseline;gap:14px}
+    .brand h1{font-family:'Playfair Display', serif;margin:0;font-size:28px;color:var(--accent)}
+    .brand p{margin:0;color:var(--muted);font-size:14px}
+    nav{display:flex;gap:10px;align-items:center}
+    .lang-select{padding:6px 8px;border-radius:6px;border:1px solid #eee;background:#fff}
+
+    main{margin-top:28px}
+    .featured{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));padding:20px;border-radius:10px}
+
+    .article-title{font-family:'Playfair Display',serif;font-size:22px;margin:0;color:var(--accent)}
+    .meta{color:var(--muted);font-size:13px;margin-top:6px}
+    .excerpt{margin-top:12px;line-height:1.6;color:#333}
+
+    .image-week{width:100%;height:320px;object-fit:cover;border-radius:8px;border:1px solid #eee}
+    .controls{display:flex;gap:8px;margin-top:12px}
+    button.primary{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid #ddd;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+    #quotes-area{margin-top:18px;text-align:center}
+    .quote-box{padding:20px;border-radius:8px;border-left:4px solid var(--accent);background:#fff;font-style:italic}
+
+    #articles{margin-top:22px}
+    .article-list{display:flex;flex-direction:column;gap:12px}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsivo */
+    @media(min-width:900px){
+      .featured{grid-template-columns:1fr 360px}
+      .image-week{height:280px}
+    }
+  </style>
+</head>
+<body>
+  <div class="site" role="main">
+    <header>
+      <div class="brand">
+        <h1 data-lang="pt">Com o Sopro</h1>
+        <h1 data-lang="en" style="display:none">With the Breath</h1>
+        <h1 data-lang="fr" style="display:none">Avec le Souffle</h1>
+        <p data-lang="pt">Reflexões & contemplações</p>
+        <p data-lang="en" style="display:none">Reflections & contemplations</p>
+        <p data-lang="fr" style="display:none">Réflexions & contemplations</p>
+      </div>
+
+      <nav>
+        <select id="lang" class="lang-select" aria-label="Selecionar idioma">
+          <option value="pt">Português</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <a href="#articles" class="ghost" data-lang-link>Artigos</a>
+        <a href="#quotes-area" class="ghost" data-lang-link>Citações</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="featured">
+        <section class="card">
+          <!-- Destaque: reflexão da semana -->
+          <div>
+            <h2 class="article-title" data-lang="pt">Reflexão da Semana</h2>
+            <h2 class="article-title" data-lang="en" style="display:none">Reflection of the Week</h2>
+            <h2 class="article-title" data-lang="fr" style="display:none">Réflexion de la Semaine</h2>
+            <div class="meta" data-lang="pt">Publicado: 10 de Novembro de 2025</div>
+            <div class="meta" data-lang="en" style="display:none">Published: November 10, 2025</div>
+            <div class="meta" data-lang="fr" style="display:none">Publié: 10 novembre 2025</div>
+
+            <p class="excerpt" data-lang="pt">Hoje contemplamos a pergunta: o que significa escutar o silêncio antes de pensar? Uma pequena reflexão sobre presença e pensamento.</p>
+            <p class="excerpt" data-lang="en" style="display:none">Today we contemplate the question: what does it mean to listen to silence before thinking? A small reflection on presence and thought.</p>
+            <p class="excerpt" data-lang="fr" style="display:none">Aujourd'hui, nous contemplons la question : que signifie écouter le silence avant de penser ? Une petite réflexion sur la présence et la pensée.</p>
+
+            <!-- área de comentários -->
+            <div id="disqus_thread" style="margin-top:18px"></div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="card">
+            <h3 data-lang="pt">Imagem da Semana</h3>
+            <h3 data-lang="en" style="display:none">Image of the Week</h3>
+            <h3 data-lang="fr" style="display:none">Image de la Semaine</h3>
+
+            <img src="images/semana.jpg" alt="Imagem para refletir" class="image-week">
+            <p class="meta" style="margin-top:10px" data-lang="pt">Uma imagem para contemplar e comentar.</p>
+            <p class="meta" style="margin-top:10px;display:none" data-lang="en">An image to contemplate and comment on.</p>
+            <p class="meta" style="margin-top:10px;display:none" data-lang="fr">Une image à contempler et commenter.</p>
+
+            <div class="controls">
+              <button class="primary" id="open-quote" data-lang="pt">Abrir Sabedoria de Hoje</button>
+              <button class="primary" id="open-quote-en" data-lang="en" style="display:none">Open Today's Wisdom</button>
+              <button class="primary" id="open-quote-fr" data-lang="fr" style="display:none">Ouvrir la Sagesse du Jour</button>
+
+              <button class="ghost" id="donate" data-lang="pt">Apoiar</button>
+              <button class="ghost" id="donate-en" data-lang="en" style="display:none">Support</button>
+              <button class="ghost" id="donate-fr" data-lang="fr" style="display:none">Soutenir</button>
+            </div>
+
+            <div id="quote-display" style="margin-top:12px;display:none">
+              <div class="quote-box" id="quote-box"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h4 data-lang="pt">Assine para receber</h4>
+            <h4 data-lang="en" style="display:none">Subscribe</h4>
+            <h4 data-lang="fr" style="display:none">S'abonner</h4>
+            <p class="meta" data-lang="pt">Receba a reflexão semanal no seu e-mail.</p>
+            <p class="meta" data-lang="en" style="display:none">Receive the weekly reflection in your email.</p>
+            <p class="meta" data-lang="fr" style="display:none">Recevez la réflexion hebdomadaire par e-mail.</p>
+            <form id="subscribe-form" style="margin-top:8px">
+              <input type="email" placeholder="seu@exemplo.com" required style="padding:8px;border-radius:6px;border:1px solid #eee;width:100%">
+              <button class="primary" style="width:100%;margin-top:8px">Inscrever</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+
+      <section id="articles">
+        <h3 data-lang="pt">Artigos</h3>
+        <h3 data-lang="en" style="display:none">Articles</h3>
+        <h3 data-lang="fr" style="display:none">Articles</h3>
+
+        <div class="article-list">
+          <!-- Exemplo de artigo — adicione mais conforme precisar -->
+          <article class="card">
+            <h4 class="article-title" data-lang="pt">Silêncio e Pensamento</h4>
+            <h4 class="article-title" data-lang="en" style="display:none">Silence and Thought</h4>
+            <h4 class="article-title" data-lang="fr" style="display:none">Silence et Pensée</h4>
+            <div class="meta" data-lang="pt">Publicado: 3 de Novembro de 2025</div>
+            <div class="meta" data-lang="en" style="display:none">Published: November 3, 2025</div>
+            <div class="meta" data-lang="fr" style="display:none">Publié: 3 novembre 2025</div>
+            <p class="excerpt" data-lang="pt">Breve introdução ao artigo... (conteúdo de exemplo).</p>
+            <p class="excerpt" data-lang="en" style="display:none">Short intro... (example content).</p>
+            <p class="excerpt" data-lang="fr" style="display:none">Brève introduction... (contenu d'exemple).</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Com o Sopro</div>
+      <div style="text-align:right">Feito com pensamento • <span style="color:var(--muted)">Contate: exemplo@dominio.com</span></div>
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Multilíngue simples (mostra/oculta elementos com data-lang) ----------
+    const langSelect = document.getElementById('lang');
+    function setLang(l){
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-lang]').forEach(el=>{
+        el.style.display = (el.getAttribute('data-lang')===l) ? '' : 'none';
+      });
+      // links text (se tem data-lang-link)
+      document.querySelectorAll('[data-lang-link]').forEach(el=>{
+        const txt = {pt:'Artigos', en:'Articles', fr:'Articles'}[l];
+        el.textContent = txt;
+      });
+    }
+    langSelect.addEventListener('change', e=>setLang(e.target.value));
+    // inicia em pt
+    setLang('pt');
+
+    // Atualiza ano no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Banco local de citações (offline) ----------
+    // Cada citação pode ter versões em pt/en/fr
+    const quotes = [
+      {pt:'O silêncio é o lugar onde a alma aprende a escutar.', en:'Silence is where the soul learns to listen.', fr:'Le silence est l'endroit où l'âme apprend à écouter.', author:'— Autor Desconhecido'},
+      {pt:'Pensar é deixar o mundo entrar e, depois, reinventá-lo.', en:'To think is to let the world enter and, then, reinvent it.', fr:'Penser, c'est laisser le monde entrer puis le réinventer.', author:'— Ana Moraes'},
+      {pt:'A pergunta certa vale mais que a resposta mais bela.', en:'The right question is worth more than the most beautiful answer.', fr:'La bonne question vaut plus que la plus belle réponse.', author:'— J. Silva'},
+      {pt:'Uma imagem guarda mais do que mil argumentos.', en:'An image holds more than a thousand arguments.', fr:'Une image contient plus que mille arguments.', author:'— M. Duarte'},
+      {pt:'Cultivar a dúvida é regar a liberdade de pensamento.', en:'Cultivating doubt is watering the freedom of thought.', fr:'Cultiver le doute, c'est arroser la liberté de pensée.', author:'— L. Pereira'}
+    ];
+
+    // Mostra a citação do dia — determinística por data (muda cada dia)
+    function quoteIndexForDate(date){
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      // cria um número simples baseado na data (YYYYMMDD)
+      const key = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+      return key % quotes.length;
+    }
+
+    function showQuote(){
+      const today = new Date();
+      const idx = quoteIndexForDate(today);
+      const lang = document.documentElement.lang || 'pt';
+      const q = quotes[idx];
+      const content = `"${q[lang]}" <br><small style=\"color:var(--muted)\">${q.author}</small>`;
+      document.getElementById('quote-box').innerHTML = content;
+      document.getElementById('quote-display').style.display = '';
+    }
+
+    // vincula os botões (um por idioma no markup)
+    document.getElementById('open-quote').addEventListener('click', showQuote);
+    document.getElementById('open-quote-en').addEventListener('click', showQuote);
+    document.getElementById('open-quote-fr').addEventListener('click', showQuote);
+
+    // Botão apoiar → exemplo de link para PayPal/Coffee
+    document.getElementById('donate').addEventListener('click', ()=>window.open('https://www.buymeacoffee.com/','_blank'));
+    document.getElementById('donate-en').addEventListener('click', ()=>window.open('https://www.buymeacoffee.com/','_blank'));
+    document.getElementById('donate-fr').addEventListener('click', ()=>window.open('https://www.buymeacoffee.com/','_blank'));
+
+    // ---------- Disqus embed (comentários) ----------
+    // Substitua 'YOUR_DISQUS_SHORTNAME' pelo seu shortname
+    var disqus_config = function () {
+      this.page.url = window.location.href;  // URL atual
+      this.page.identifier = document.title + window.location.pathname; // identificador único por página
+    };
+    (function() {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://YOUR_DISQUS_SHORTNAME.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+
+    // Fallback: se quiser testar localmente sem Disqus, comente o bloco acima ou substitua o script por um placeholder.
+  </script>
+
+  <!-- Disqus noscript -->
+  <noscript data-lang="pt">Por favor, ative o JavaScript para ver os comentários (Disqus).</noscript>
+  <noscript data-lang="en" style="display:none">Please enable JavaScript to view the comments (Disqus).</noscript>
+  <noscript data-lang="fr" style="display:none">Veuillez activer JavaScript pour afficher les commentaires (Disqus).</noscript>
+
+</body>
+</html>
